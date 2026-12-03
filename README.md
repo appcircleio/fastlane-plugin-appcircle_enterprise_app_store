@@ -13,7 +13,7 @@ Learn more about [Appcircle Enterprise App Store](https://appcircle.io/enterpris
 ## What Sets Apart Appcircle Enterprise App Store
 
 1. **Direct File Sharing:**
-   - **Skip Traditional Stores:** Share .IPA, APK, or AAB files directly, avoiding the need to wait for Apple App Store or Google Play approvals.
+   - **Skip Traditional Stores:** Distribute iOS (.ipa) and Android (.apk) binaries directly, avoiding the need to wait for Apple App Store or Google Play approvals. Android App Bundles (.aab) can be uploaded, but they are for Google Play submission only and cannot be published to the Beta or Live channel.
 2. **Flexible Sharing Options:**
    - **Beta and Live Channels:** Share your app on the Beta channel for testing new features or identifying bugs, or on the Live channel for stable versions.
    - **Unlisted Publishing:** Publish an app version as unlisted to make it accessible only through a direct link, without appearing in the store's app list.
@@ -27,7 +27,7 @@ Learn more about [Appcircle Enterprise App Store](https://appcircle.io/enterpris
 6. **Streamlined Workflow:**
    - **Seamless Integration:** Integrates smoothly with your existing workflow, making it easy to manage and distribute apps within your organization.
    - **Efficient Management:** Track and manage applications, versions, testers, and teams effectively, ensuring a smooth distribution process.
-7. **Re-Sign and Auto-Resign:**
+7. **Re-sign and Auto Re-sign:**
    - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
 
 These features make the Appcircle Enterprise App Store a powerful tool for securely and efficiently distributing in-house applications, offering flexibility, enhanced security, and a streamlined workflow.
@@ -43,7 +43,7 @@ These features make the Appcircle Enterprise App Store a powerful tool for secur
 - Fastlane 2.222.0
 - Ruby 3.2.2
 
-Note: We currently support **Appcircle Cloud**, with **self-hosted** support planned in our roadmap.
+Note: Both **Appcircle Cloud** and **self-hosted** Appcircle installations are supported. See [Self-Hosted Appcircle](#self-hosted-appcircle) for endpoint configuration.
 
 ![Enterprise App Store Dashboard](https://raw.githubusercontent.com/appcircleio/fastlane-plugin-appcircle_enterprise_app_store/main/images/ent_app_store.png)
 
