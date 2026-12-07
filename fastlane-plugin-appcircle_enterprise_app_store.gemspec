@@ -8,7 +8,8 @@ Gem::Specification.new do |spec|
   spec.author        = 'appcircleio'
   spec.email         = 'cloud@appcircle.io'
 
-  spec.summary       = 'Appcircle Enterprise App Store is your own mobile app store for providing access to in-house apps with a customizable mobile storefront.'
+  spec.summary       = 'Upload iOS and Android apps from CI/CD to your private enterprise mobile app store for in-house distribution.'
+  spec.description   = 'Upload iOS (.ipa) and Android (.apk) apps from your CI/CD pipeline to Appcircle Enterprise App Store, your private mobile app store for in-house app distribution to employees.'
   spec.homepage      = "https://github.com/appcircleio/fastlane-plugin-appcircle_enterprise_app_store"
   spec.license       = "MIT"
 

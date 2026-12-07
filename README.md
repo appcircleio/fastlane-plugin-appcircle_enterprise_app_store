@@ -13,7 +13,7 @@ Learn more about [Appcircle Enterprise App Store](https://appcircle.io/enterpris
 ## What Sets Apart Appcircle Enterprise App Store
 
 1. **Direct File Sharing:**
-   - **Skip Traditional Stores:** Share .IPA, APK, or AAB files directly, avoiding the need to wait for Apple App Store or Google Play approvals.
+   - **Skip Traditional Stores:** Distribute iOS (.ipa) and Android (.apk) binaries directly, avoiding the need to wait for Apple App Store or Google Play approvals. Android App Bundles (.aab) can be uploaded, but they are for Google Play submission only and cannot be published to the Beta or Live channel.
 2. **Flexible Sharing Options:**
    - **Beta and Live Channels:** Share your app on the Beta channel for testing new features or identifying bugs, or on the Live channel for stable versions.
    - **Unlisted Publishing:** Publish an app version as unlisted to make it accessible only through a direct link, without appearing in the store's app list.
@@ -27,7 +27,7 @@ Learn more about [Appcircle Enterprise App Store](https://appcircle.io/enterpris
 6. **Streamlined Workflow:**
    - **Seamless Integration:** Integrates smoothly with your existing workflow, making it easy to manage and distribute apps within your organization.
    - **Efficient Management:** Track and manage applications, versions, testers, and teams effectively, ensuring a smooth distribution process.
-7. **Re-Sign and Auto-Resign:**
+7. **Re-sign and Auto Re-sign:**
    - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
 
 These features make the Appcircle Enterprise App Store a powerful tool for securely and efficiently distributing in-house applications, offering flexibility, enhanced security, and a streamlined workflow.
@@ -43,7 +43,7 @@ These features make the Appcircle Enterprise App Store a powerful tool for secur
 - Fastlane 2.222.0
 - Ruby 3.2.2
 
-Note: We currently support **Appcircle Cloud**, with **self-hosted** support planned in our roadmap.
+Note: Both **Appcircle Cloud** and **self-hosted** Appcircle installations are supported. See [Self-Hosted Appcircle](#self-hosted-appcircle) for endpoint configuration.
 
 ![Enterprise App Store Dashboard](https://raw.githubusercontent.com/appcircleio/fastlane-plugin-appcircle_enterprise_app_store/main/images/ent_app_store.png)
 
@@ -51,9 +51,9 @@ Note: We currently support **Appcircle Cloud**, with **self-hosted** support pla
 
 To generate a Personal API Token:
 
-1. Open the **My Organization** screen from your profile avatar at the bottom left.
-2. Go to the **Security** section and find the **Personal Access Key** card.
-3. Press **Generate Key** to generate your token.
+1. In the left sidebar, go to **Organization** > **Security**.
+2. Find the **Personal access key** section.
+3. Select **Generate key** to generate your token.
 
 ![Token Generation](https://raw.githubusercontent.com/appcircleio/fastlane-plugin-appcircle_enterprise_app_store/main/images/PAT.png)
 
@@ -80,6 +80,7 @@ After adding the plugin to your project, configure your Fastfile as follows:
 ```
 
 - `personalAPIToken` / `personalAccessKey`: Provide exactly one to authenticate with Appcircle services. Providing both, or neither, fails with a descriptive error.
+- `subOrganizationName` (optional): Sub-organization name of the target enterprise app store profile. See [Sub-Organizations](#sub-organizations).
 - `appPath`: Indicates the file path to the application that will be uploaded to the Appcircle Enterprise App Store.
 - `releaseNote`: Contains the details of changes, updates, and improvements made in the current version of the app being published.
 - `Summary`: Used to provide a brief overview of the version of the app that is about to be published.
@@ -91,12 +92,32 @@ If you run a self-hosted Appcircle installation, point the action to your own en
 
 - `authEndpoint` (optional): Authentication endpoint URL. Defaults to `https://auth.appcircle.io`.
 - `apiEndpoint` (optional): API endpoint URL. Defaults to `https://api.appcircle.io`.
+- Set `authEndpoint` and `apiEndpoint` together. If you set only one of them, the lane stops before it sends a request, so a self-hosted token never goes to the Appcircle cloud.
 
 ```ruby
     appcircle_enterprise_app_store(
       personalAPIToken: "$(AC_PERSONAL_API_TOKEN)",
       authEndpoint: "https://auth.my-appcircle.example.com",
       apiEndpoint: "https://api.my-appcircle.example.com",
+      appPath: "$(AC_APP_PATH)",
+      summary: "$(SUMMARY)",
+      releaseNotes: "$(RELEASE_NOTES)",
+      publishType: "$(PUBLISH_TYPE)"
+    )
+```
+
+### Sub-Organizations
+
+If your Personal API Token or Personal Access Key belongs to the root organization and the target enterprise app store profile is in a sub-organization, set the optional `subOrganizationName` parameter. The action then uses a token of that sub-organization for all later requests. If you use a token or key of the sub-organization, you do not need this parameter.
+
+- `subOrganizationName` (optional): The exact name of the sub-organization (case-sensitive). If the action cannot find the sub-organization, or the token cannot access it, the lane fails. The action does not fall back to the root organization.
+
+The option also reads the `AC_SUB_ORGANIZATION_NAME` environment variable. The other Appcircle Fastlane plugins use the same variable, so if your lane sets it for one action, it applies to this action too.
+
+```ruby
+    appcircle_enterprise_app_store(
+      personalAPIToken: "$(AC_PERSONAL_API_TOKEN)",
+      subOrganizationName: "My Sub Organization",
       appPath: "$(AC_APP_PATH)",
       summary: "$(SUMMARY)",
       releaseNotes: "$(RELEASE_NOTES)",
